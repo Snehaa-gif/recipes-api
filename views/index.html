@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipes API</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2937; line-height: 1.6; }
+    h1 { margin-bottom: 4px; }
+    p.sub { color: #6b7280; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+    .m { font-weight: 700; font-family: monospace; }
+    .get { color: #059669; } .post { color: #d97706; } .put { color: #2563eb; } .delete { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>🍲 Recipes API</h1>
+  <p class="sub">A CRUD API for recipes, built with Node.js, Express and MongoDB (Mongoose).</p>
+  <table>
+    <tr><th>Method</th><th>Endpoint</th><th>What it does</th></tr>
+    <tr><td class="m post">POST</td><td><code>/api/recipes</code></td><td>Create a recipe</td></tr>
+    <tr><td class="m get">GET</td><td><code>/api/recipes</code></td><td>Get all recipes</td></tr>
+    <tr><td class="m get">GET</td><td><code>/api/recipes/:id</code></td><td>Get one recipe by ID</td></tr>
+    <tr><td class="m put">PUT</td><td><code>/api/recipes/:id</code></td><td>Update a recipe by ID</td></tr>
+    <tr><td class="m delete">DELETE</td><td><code>/api/recipes/:id</code></td><td>Delete a recipe by ID</td></tr>
+  </table>
+  <p>Try it: <a href="/api/recipes">/api/recipes</a></p>
+</body>
+</html>
