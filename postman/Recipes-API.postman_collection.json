@@ -1,13 +1,13 @@
 {
   "info": {
     "name": "Recipes API",
-    "description": "CRUD API for managing recipes, built with Node.js, Express.js and Mongoose (MongoDB) using the MVC pattern.\n\nSet the `baseUrl` variable to the deployed URL (or http://localhost:5000 locally). \"Create Recipe\" saves the new recipe's ID into `recipeId`, so the other requests work straight after it.\n\nEvery response has `success` (true/false). Errors also have `message`, and validation errors list every problem in `errors`.\n\n**Recipe fields**\n- `title` (string, required, 3-100 characters)\n- `description` (string, optional, up to 500 characters)\n- `ingredients` (array of strings, at least one)\n- `instructions` (string, required)\n- `cookingTime` (number of minutes, at least 1)\n- `servings` (number, at least 1)\n- `category` (one of Breakfast, Lunch, Dinner, Dessert, Snack, Drink; default Dinner)",
+    "description": "CRUD API for managing recipes, built with Node.js, Express.js and Mongoose (MongoDB) using the MVC pattern.\n\n`baseUrl` is set to the live API, https://recipes-api-gykt.onrender.com (use http://localhost:5000 when running locally). \"Create Recipe\" saves the new recipe's ID into `recipeId`, so the other requests work straight after it.\n\nEvery response has `success` (true/false). Errors also have `message`, and validation errors list every problem in `errors`.\n\n**Recipe fields**\n- `title` (string, required, 3-100 characters)\n- `description` (string, optional, up to 500 characters)\n- `ingredients` (array of strings, at least one)\n- `instructions` (string, required)\n- `cookingTime` (number of minutes, at least 1)\n- `servings` (number, at least 1)\n- `category` (one of Breakfast, Lunch, Dinner, Dessert, Snack, Drink; default Dinner)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:5000"
+      "value": "https://recipes-api-gykt.onrender.com"
     },
     {
       "key": "recipeId",
