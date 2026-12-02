@@ -2,7 +2,7 @@
 
 A CRUD (Create, Read, Update, Delete) REST API for managing recipes, built with **Node.js**, **Express.js** and **Mongoose (MongoDB)**, following the **MVC** pattern.
 
-- **Live API:** LIVE_URL
+- **Live API:** https://recipes-api-gykt.onrender.com (try [/api/recipes](https://recipes-api-gykt.onrender.com/api/recipes); the free server sleeps when idle, so the first request can take up to a minute)
 - **Postman documentation:** see [`postman/Recipes-API.postman_collection.json`](postman/Recipes-API.postman_collection.json)
 
 ## Endpoints
