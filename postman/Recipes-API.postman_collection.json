@@ -1,0 +1,496 @@
+{
+  "info": {
+    "name": "Recipes API",
+    "description": "CRUD API for managing recipes, built with Node.js, Express.js and Mongoose (MongoDB) using the MVC pattern.\n\nSet the `baseUrl` variable to the deployed URL (or http://localhost:5000 locally). \"Create Recipe\" saves the new recipe's ID into `recipeId`, so the other requests work straight after it.\n\nEvery response has `success` (true/false). Errors also have `message`, and validation errors list every problem in `errors`.\n\n**Recipe fields**\n- `title` (string, required, 3-100 characters)\n- `description` (string, optional, up to 500 characters)\n- `ingredients` (array of strings, at least one)\n- `instructions` (string, required)\n- `cookingTime` (number of minutes, at least 1)\n- `servings` (number, at least 1)\n- `category` (one of Breakfast, Lunch, Dinner, Dessert, Snack, Drink; default Dinner)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "recipeId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Recipe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Masala Dosa\",\n  \"description\": \"Crispy South Indian rice crepe with spiced potato filling\",\n  \"ingredients\": [\n    \"2 cups rice\",\n    \"1/2 cup urad dal\",\n    \"3 potatoes\",\n    \"1 onion\",\n    \"mustard seeds\",\n    \"curry leaves\"\n  ],\n  \"instructions\": \"Soak rice and dal for 6 hours, grind to a batter and ferment overnight. Make the potato filling. Spread batter thin on a hot pan, add filling and fold.\",\n  \"cookingTime\": 40,\n  \"servings\": 4,\n  \"category\": \"Breakfast\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes"
+          ]
+        },
+        "description": "Creates a new recipe. `title`, `ingredients` and `instructions` are required.\n\nReturns **201** with the saved recipe, or **400** with every validation error."
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Masala Dosa\",\n  \"description\": \"Crispy South Indian rice crepe with spiced potato filling\",\n  \"ingredients\": [\n    \"2 cups rice\",\n    \"1/2 cup urad dal\",\n    \"3 potatoes\",\n    \"1 onion\",\n    \"mustard seeds\",\n    \"curry leaves\"\n  ],\n  \"instructions\": \"Soak rice and dal for 6 hours, grind to a batter and ferment overnight. Make the potato filling. Spread batter thin on a hot pan, add filling and fold.\",\n  \"cookingTime\": 40,\n  \"servings\": 4,\n  \"category\": \"Breakfast\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipe created\",\n  \"data\": {\n    \"title\": \"Masala Dosa\",\n    \"description\": \"Crispy South Indian rice crepe with spiced potato filling\",\n    \"ingredients\": [\n      \"2 cups rice\",\n      \"1/2 cup urad dal\",\n      \"3 potatoes\",\n      \"1 onion\",\n      \"mustard seeds\",\n      \"curry leaves\"\n    ],\n    \"instructions\": \"Soak rice and dal for 6 hours, grind to a batter and ferment overnight. Make the potato filling. Spread batter thin on a hot pan, add filling and fold.\",\n    \"cookingTime\": 40,\n    \"servings\": 4,\n    \"category\": \"Breakfast\",\n    \"_id\": \"6b10181646d44097ac42ce14\",\n    \"createdAt\": \"2026-12-02T13:07:34.220Z\",\n    \"updatedAt\": \"2026-12-02T13:07:34.220Z\",\n    \"__v\": 0\n  }\n}"
+        },
+        {
+          "name": "400 Validation failed",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"ab\",\n  \"ingredients\": [],\n  \"category\": \"Brunch\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    \"Instructions are required\",\n    \"Title must be at least 3 characters\",\n    \"At least one ingredient is required\",\n    \"Category must be one of Breakfast, Lunch, Dinner, Dessert, Snack, Drink\"\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.success) pm.collectionVariables.set(\"recipeId\", res.data._id);",
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Recipes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes"
+          ]
+        },
+        "description": "Returns every recipe, newest first, with a `count`."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"count\": 2,\n  \"data\": [\n    {\n      \"_id\": \"6b10181646d44097ac42ce15\",\n      \"title\": \"Mango Lassi\",\n      \"description\": \"Chilled mango yogurt drink\",\n      \"ingredients\": [\n        \"2 ripe mangoes\",\n        \"1 cup yogurt\",\n        \"2 tbsp sugar\"\n      ],\n      \"instructions\": \"Blend everything until smooth and serve cold.\",\n      \"cookingTime\": 5,\n      \"servings\": 2,\n      \"category\": \"Drink\",\n      \"createdAt\": \"2026-12-02T13:07:34.234Z\",\n      \"updatedAt\": \"2026-12-02T13:07:34.234Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b10181646d44097ac42ce14\",\n      \"title\": \"Masala Dosa\",\n      \"description\": \"Crispy South Indian rice crepe with spiced potato filling\",\n      \"ingredients\": [\n        \"2 cups rice\",\n        \"1/2 cup urad dal\",\n        \"3 potatoes\",\n        \"1 onion\",\n        \"mustard seeds\",\n        \"curry leaves\"\n      ],\n      \"instructions\": \"Soak rice and dal for 6 hours, grind to a batter and ferment overnight. Make the potato filling. Spread batter thin on a hot pan, add filling and fold.\",\n      \"cookingTime\": 40,\n      \"servings\": 4,\n      \"category\": \"Breakfast\",\n      \"createdAt\": \"2026-12-02T13:07:34.220Z\",\n      \"updatedAt\": \"2026-12-02T13:07:34.220Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Recipe By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes",
+            "{{recipeId}}"
+          ]
+        },
+        "description": "Returns one recipe.\n\n**400** if the ID is not a valid MongoDB ID, **404** if no recipe has that ID."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/6b10181646d44097ac42ce14",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "6b10181646d44097ac42ce14"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"6b10181646d44097ac42ce14\",\n    \"title\": \"Masala Dosa\",\n    \"description\": \"Crispy South Indian rice crepe with spiced potato filling\",\n    \"ingredients\": [\n      \"2 cups rice\",\n      \"1/2 cup urad dal\",\n      \"3 potatoes\",\n      \"1 onion\",\n      \"mustard seeds\",\n      \"curry leaves\"\n    ],\n    \"instructions\": \"Soak rice and dal for 6 hours, grind to a batter and ferment overnight. Make the potato filling. Spread batter thin on a hot pan, add filling and fold.\",\n    \"cookingTime\": 40,\n    \"servings\": 4,\n    \"category\": \"Breakfast\",\n    \"createdAt\": \"2026-12-02T13:07:34.220Z\",\n    \"updatedAt\": \"2026-12-02T13:07:34.220Z\",\n    \"__v\": 0\n  }\n}"
+        },
+        {
+          "name": "404 Not found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/64b000000000000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "64b000000000000000000000"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Recipe not found\"\n}"
+        },
+        {
+          "name": "400 Invalid ID",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "123"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Invalid recipe ID\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update Recipe",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"servings\": 6,\n  \"cookingTime\": 35\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes",
+            "{{recipeId}}"
+          ]
+        },
+        "description": "Updates only the fields you send and returns the updated recipe. The same validation rules apply.\n\n**400** for invalid values or an empty body, **404** if the recipe does not exist."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servings\": 6,\n  \"cookingTime\": 35\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/6b10181646d44097ac42ce14",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "6b10181646d44097ac42ce14"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipe updated\",\n  \"data\": {\n    \"_id\": \"6b10181646d44097ac42ce14\",\n    \"title\": \"Masala Dosa\",\n    \"description\": \"Crispy South Indian rice crepe with spiced potato filling\",\n    \"ingredients\": [\n      \"2 cups rice\",\n      \"1/2 cup urad dal\",\n      \"3 potatoes\",\n      \"1 onion\",\n      \"mustard seeds\",\n      \"curry leaves\"\n    ],\n    \"instructions\": \"Soak rice and dal for 6 hours, grind to a batter and ferment overnight. Make the potato filling. Spread batter thin on a hot pan, add filling and fold.\",\n    \"cookingTime\": 35,\n    \"servings\": 6,\n    \"category\": \"Breakfast\",\n    \"createdAt\": \"2026-12-02T13:07:34.220Z\",\n    \"updatedAt\": \"2026-12-02T13:07:34.255Z\",\n    \"__v\": 0\n  }\n}"
+        },
+        {
+          "name": "400 Validation failed",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servings\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/6b10181646d44097ac42ce14",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "6b10181646d44097ac42ce14"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    \"Servings must be at least 1\"\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete Recipe",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes",
+            "{{recipeId}}"
+          ]
+        },
+        "description": "Deletes a recipe and returns the deleted document.\n\n**404** if the recipe does not exist."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/6b10181646d44097ac42ce14",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "6b10181646d44097ac42ce14"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipe deleted\",\n  \"data\": {\n    \"_id\": \"6b10181646d44097ac42ce14\",\n    \"title\": \"Masala Dosa\",\n    \"description\": \"Crispy South Indian rice crepe with spiced potato filling\",\n    \"ingredients\": [\n      \"2 cups rice\",\n      \"1/2 cup urad dal\",\n      \"3 potatoes\",\n      \"1 onion\",\n      \"mustard seeds\",\n      \"curry leaves\"\n    ],\n    \"instructions\": \"Soak rice and dal for 6 hours, grind to a batter and ferment overnight. Make the potato filling. Spread batter thin on a hot pan, add filling and fold.\",\n    \"cookingTime\": 35,\n    \"servings\": 6,\n    \"category\": \"Breakfast\",\n    \"createdAt\": \"2026-12-02T13:07:34.220Z\",\n    \"updatedAt\": \"2026-12-02T13:07:34.255Z\",\n    \"__v\": 0\n  }\n}"
+        },
+        {
+          "name": "404 Not found",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/6b10181646d44097ac42ce14",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "6b10181646d44097ac42ce14"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Recipe not found\"\n}"
+        }
+      ]
+    }
+  ]
+}
